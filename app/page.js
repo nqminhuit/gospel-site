@@ -48,10 +48,10 @@ export default async function HomePage({ searchParams }) {
             <p className="text-neutral-600">Chưa có bài Tin Mừng được xác minh cho ngày này.</p>
           ) : (
             <>
+              <cite className="not-italic text-sm text-neutral-500 mb-3 block">({reading.ref})</cite>
               <blockquote className="font-serif max-w-2xl mx-auto whitespace-pre-line text-neutral-800 leading-8 text-justify text-[0.95rem] sm:text-base">
                 {reading.verses}
               </blockquote>
-              <cite className="not-italic text-sm text-neutral-500 mt-3 block">({reading.ref})</cite>
               <a
                 href={reading.sourceUrl}
                 target="_blank"
