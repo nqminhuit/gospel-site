@@ -1,13 +1,9 @@
 import CalendarWrapper from '@/components/CalendarWrapper';
 import { getReadingForDate, BibleDbUnavailableError } from '@/lib/reading';
-import { isValidDateStr, formatVi } from '@/lib/date';
+import { isValidDateStr, formatVi, todayInVietnam } from '@/lib/date';
 import 'react-calendar/dist/Calendar.css';
 
 export const dynamic = 'force-dynamic';
-
-function todayInVietnam() {
-  return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
-}
 
 export default async function HomePage({ searchParams }) {
   const params = await searchParams;
@@ -32,12 +28,12 @@ export default async function HomePage({ searchParams }) {
     <div className="space-y-6 sm:space-y-10">
       <section
         key={selectedDateStr}
-        className="relative max-w-3xl mx-auto overflow-hidden rounded-2xl border border-emerald-200/70 bg-stone-50 shadow-lg shadow-emerald-900/5 animate-[fadeIn_0.5s_ease-out_forwards] min-h-[14em]"
+        className="relative max-w-3xl mx-auto overflow-hidden rounded-2xl border border-brand-200/70 bg-stone-50 shadow-lg shadow-brand-900/5 animate-[fadeIn_0.5s_ease-out_forwards] min-h-[14em]"
       >
-        <div className="h-1.5 bg-gradient-to-r from-emerald-700 via-amber-500 to-emerald-700" />
+        <div className="h-1.5 bg-gradient-to-r from-brand-700 via-accent to-brand-700" />
 
         <div className="px-5 py-7 sm:px-10 sm:py-10 text-center">
-          <h2 className="text-xl sm:text-2xl font-bold text-emerald-900 mb-5 flex items-center justify-center gap-2">
+          <h2 className="text-xl sm:text-2xl font-bold text-brand-900 mb-5 flex items-center justify-center gap-2">
             <span aria-hidden="true">📖</span>
             {isTodaySelected ? 'Lời Chúa hôm nay' : `Lời Chúa ${formatVi(selectedDateStr)}`}
           </h2>
@@ -56,7 +52,7 @@ export default async function HomePage({ searchParams }) {
                 href={reading.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-sm text-emerald-700 mt-2 underline"
+                className="block text-sm text-brand-700 mt-2 underline"
               >
                 {reading.calendarId === 'vatican-vi' ? 'Nguồn: Vatican News' : reading.resolutionMethod === 'source_checked' ? 'Nguồn đối chiếu theo ngày' : 'Nguồn tham chiếu của bài đọc'}
                 {reading.evidenceDate ? ` · ${formatVi(reading.evidenceDate)}` : ''}
@@ -68,12 +64,12 @@ export default async function HomePage({ searchParams }) {
                 {' '}Lễ riêng và các lựa chọn trong Thánh lễ có thể khác.
               </p>
               {reading.calendarSourceUrl && (
-                <a href={reading.calendarSourceUrl} target="_blank" rel="noopener noreferrer" className="block text-xs text-emerald-700 mt-2 underline">
+                <a href={reading.calendarSourceUrl} target="_blank" rel="noopener noreferrer" className="block text-xs text-brand-700 mt-2 underline">
                   Nguồn lịch được sử dụng
                 </a>
               )}
               {reading.label && (
-                <p className="inline-block text-sm text-emerald-800 font-semibold mt-3 px-3 py-1 rounded-full bg-emerald-100/70">
+                <p className="inline-block text-sm text-brand-800 font-semibold mt-3 px-3 py-1 rounded-full bg-brand-100/70">
                   {reading.label}
                 </p>
               )}
