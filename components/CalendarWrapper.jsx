@@ -36,7 +36,7 @@ export default function CalendarWrapper({ selectedDateStr, isTodaySelected }) {
           <button
             type="button"
             onClick={() => router.replace('/', { scroll: false })}
-            className="text-emerald-700 font-semibold hover:text-emerald-900 hover:underline cursor-pointer"
+            className="text-brand-700 font-semibold hover:text-brand-900 hover:underline cursor-pointer"
           >
             Hôm nay
           </button>
